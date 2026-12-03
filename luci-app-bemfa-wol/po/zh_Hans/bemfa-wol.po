@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Wake on LAN"
+msgstr "网络唤醒"
+
+msgid "Settings"
+msgstr "配置与设备"
+
+msgid "Log"
+msgstr "运行日志"
+
+msgid "Lightweight Wake-on-LAN service with Bemfa Cloud (XiaoAi / Mi Home voice control), dual-mode Magic Packet sending, and automatic host presence sync."
+msgstr "轻量级网络唤醒服务：原生对接巴法云（小爱同学 / 米家语音开机），支持 UDP + L2 双模魔术包与主机在线状态自动同步。"
+
+msgid "Runtime Status"
+msgstr "运行状态"
+
+msgid "Service"
+msgstr "服务状态"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Bemfa Cloud"
+msgstr "巴法云连接"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connecting"
+msgstr "连接中"
+
+msgid "Local WOL Only"
+msgstr "仅本地唤醒"
+
+msgid "Disconnected"
+msgstr "未连接"
+
+msgid "Protocol"
+msgstr "接入协议"
+
+msgid "Server"
+msgstr "服务器"
+
+msgid "Connected Since"
+msgstr "连接建立时间"
+
+msgid "Last Message"
+msgstr "最近收到消息"
+
+msgid "Last Error"
+msgstr "最近错误"
+
+msgid "Restart Service"
+msgstr "重启服务"
+
+msgid "Service restarted."
+msgstr "服务已重启。"
+
+msgid "Restart failed: %s"
+msgstr "重启失败：%s"
+
+msgid "Bemfa Cloud Settings"
+msgstr "巴法云配置"
+
+msgid "Configure Bemfa Cloud connection for XiaoAi / Mi Home voice wake-up. Leave Secret Key empty if you only need local manual Wake-on-LAN."
+msgstr "配置巴法云连接以实现小爱同学 / 米家语音唤醒。如仅需局域网手动唤醒，可将私钥留空。"
+
+msgid "Enable Service"
+msgstr "启用服务"
+
+msgid "MQTT over TLS (9503) is recommended for encrypted transport and full compatibility with Bemfa IoT / Mi Home."
+msgstr "推荐使用 MQTT over TLS (9503) 加密传输，与巴法云设备云及米家无缝兼容。"
+
+msgid "MQTT over TLS (9503, Recommended)"
+msgstr "MQTT over TLS（9503，推荐）"
+
+msgid "MQTT Plain (9501)"
+msgstr "MQTT 明文（9501）"
+
+msgid "Bemfa TCP (8344)"
+msgstr "巴法云 TCP（8344）"
+
+msgid "Bemfa Secret Key (UID)"
+msgstr "巴法云私钥（UID）"
+
+msgid "Private key from bemfa.com console. Used as MQTT Client ID or TCP UID."
+msgstr "在 bemfa.com 控制台获取的私钥，作为 MQTT Client ID 或 TCP UID 使用。"
+
+msgid "32-character Bemfa UID"
+msgstr "32 位巴法云私钥 UID"
+
+msgid "Server Host"
+msgstr "服务器地址"
+
+msgid "Server Port"
+msgstr "服务器端口"
+
+msgid "Leave empty to use protocol default (9503 / 9501 / 8344)."
+msgstr "留空则按协议自动使用默认端口（9503 / 9501 / 8344）。"
+
+msgid "Heartbeat Interval (seconds)"
+msgstr "心跳间隔（秒）"
+
+msgid "Skip TLS Certificate Verification"
+msgstr "跳过 TLS 证书校验"
+
+msgid "Only enable if router clock or CA certificates cannot verify the server."
+msgstr "仅在路由器时间异常或缺少 CA 证书导致握手失败时临时开启。"
+
+msgid "Target Devices"
+msgstr "唤醒设备列表"
+
+msgid "Manage computers to wake via XiaoAi voice control or manual button. Leave Bemfa Topic empty for manual-only devices."
+msgstr "管理需要通过小爱同学语音唤醒或手动唤醒的电脑。巴法云主题留空即可作为纯手动唤醒设备。"
+
+msgid "Basic & WOL"
+msgstr "基本与唤醒"
+
+msgid "Bemfa & Commands"
+msgstr "巴法云与指令"
+
+msgid "Presence & Sync"
+msgstr "在线探测与同步"
+
+msgid "Edit Device"
+msgstr "编辑设备"
+
+msgid "Enabled"
+msgstr "启用"
+
+msgid "Name"
+msgstr "设备名称"
+
+msgid "My PC"
+msgstr "我的电脑"
+
+msgid "Status"
+msgstr "在线状态"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Waking"
+msgstr "开机中"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "MAC Address"
+msgstr "MAC 地址"
+
+msgid "Interface"
+msgstr "网络接口"
+
+msgid "LAN interface used to send Magic Packets and ARP probes (default: br-lan)."
+msgstr "用于发送魔术包和 ARP 探测的局域网接口（默认 br-lan）。"
+
+msgid "Broadcast Address"
+msgstr "广播地址"
+
+msgid "Optional IPv4 broadcast address (e.g. 192.168.3.255). Leave empty to auto-detect from interface."
+msgstr "可选 IPv4 广播地址（如 192.168.3.255），留空则自动按接口广播地址发送。"
+
+msgid "WOL UDP Port"
+msgstr "唤醒 UDP 端口"
+
+msgid "Packet Repeat Count"
+msgstr "重发包次数"
+
+msgid "Also Send L2 Raw Ethernet WOL (0x0842)"
+msgstr "同时发送二层以太网唤醒帧（0x0842）"
+
+msgid "Improves motherboard/NIC compatibility alongside UDP broadcast."
+msgstr "与 UDP 广播双模发送，提升各类主板和网卡的唤醒兼容性。"
+
+msgid "Wake Cooldown (seconds)"
+msgstr "唤醒冷却防抖（秒）"
+
+msgid "Ignore duplicate wake triggers within this window."
+msgstr "在此时间窗口内忽略重复的唤醒触发。"
+
+msgid "Bemfa Topic"
+msgstr "巴法云主题（Topic）"
+
+msgid "Topic name in Bemfa console. End with 006 (switch) or 001 (outlet) for XiaoAi / Mi Home sync. Leave empty for manual WOL only."
+msgstr "巴法云控制台创建的主题名，以 006（开关）或 001（插座）结尾即可自动同步米家/小爱；留空则仅手动唤醒。"
+
+msgid "Wake Message Keyword"
+msgstr "开机指令关键字"
+
+msgid "Off Message Keyword"
+msgstr "关机指令关键字"
+
+msgid "Custom Off Command / Webhook"
+msgstr "自定义关机命令 / Webhook"
+
+msgid "Optional local command executed when receiving the Off keyword (e.g. curl webhook or SSH shutdown). Leave empty to ignore Off."
+msgstr "可选：收到关机关键字时执行的本地命令（如 curl Webhook 或 SSH 关机），留空则忽略关机消息。"
+
+msgid "Enable Online Status Detection"
+msgstr "启用在线状态探测"
+
+msgid "Sync State to Bemfa / Mi Home (/up)"
+msgstr "自动同步状态到巴法云 / 米家（/up）"
+
+msgid "Publishes on/off to <topic>/up when host state changes so Mi Home reflects real PC power state without triggering wake loops."
+msgstr "主机状态变化时向 <主题>/up 上报 on/off，使米家 App 显示电脑真实开关机状态且不回环触发指令。"
+
+msgid "Target IP Address"
+msgstr "目标内网 IP"
+
+msgid "Optional IPv4 address for online detection. Leave empty to auto-resolve from DHCP leases / ARP table by MAC."
+msgstr "可选：用于在线探测的 IPv4 地址；留空则自动根据 MAC 从 DHCP 租约或 ARP 表解析。"
+
+msgid "Probe Method"
+msgstr "探测方式"
+
+msgid "Auto tries ICMP Ping first and falls back to active L2 ARP Request (works even when Windows Firewall blocks ping)."
+msgstr "自动模式先尝试 ICMP Ping，失败后回退主动二层 ARP 请求（可穿透 Windows 防火墙禁 ping）。"
+
+msgid "Auto (ICMP + Active ARP)"
+msgstr "自动（ICMP + 主动 ARP）"
+
+msgid "ICMP Ping Only"
+msgstr "仅 ICMP Ping"
+
+msgid "Active ARP Only"
+msgstr "仅主动 ARP"
+
+msgid "TCP Port Probe"
+msgstr "TCP 端口探测"
+
+msgid "Disabled"
+msgstr "禁用"
+
+msgid "TCP Probe Port"
+msgstr "TCP 探测端口"
+
+msgid "Probe Interval (seconds)"
+msgstr "探测间隔（秒）"
+
+msgid "Boot Grace Period (seconds)"
+msgstr "开机宽限期（秒）"
+
+msgid "Wait window after sending WOL before reporting offline to Mi Home, preventing the switch from bouncing back while the PC boots."
+msgstr "发送唤醒包后等待电脑启动的宽限时间，期间不上报离线状态，避免米家开关弹回。"
+
+msgid "Offline Failure Threshold"
+msgstr "离线判定阈值（次数）"
+
+msgid "Number of consecutive failed probes required before marking a device offline."
+msgstr "连续多少次探测失败后才判定设备离线，避免偶发丢包导致状态抖动。"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Wake"
+msgstr "唤醒"
+
+msgid "Probe"
+msgstr "检测"
+
+msgid "Sent Wake-on-LAN packet to %s (%s)."
+msgstr "已向 %s（%s）发送网络唤醒包。"
+
+msgid "Wake failed for %s: %s"
+msgstr "唤醒 %s 失败：%s"
+
+msgid "Probe result for %s: %s"
+msgstr "%s 探测结果：%s"
+
+msgid "Probe failed for %s: %s"
+msgstr "探测 %s 失败：%s"
+
+msgid "Wake on LAN - Log"
+msgstr "网络唤醒 - 运行日志"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "No log entries yet."
+msgstr "暂无日志记录。"

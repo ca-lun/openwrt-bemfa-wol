@@ -1,0 +1,122 @@
+#!/bin/sh /etc/rc.common
+
+USE_PROCD=1
+START=95
+STOP=10
+
+PROG=/usr/bin/bemfa-wol
+RUN_DIR=/var/run/bemfa-wol
+CONF_FILE="$RUN_DIR/bemfa-wol.conf"
+
+write_opt() {
+	local key="$1"
+	local val="$2"
+	[ -n "$val" ] && printf '%s=%s\n' "$key" "$val" >> "$CONF_FILE"
+}
+
+append_device() {
+	local sec="$1"
+	local name enabled mac iface broadcast wol_port repeat send_l2 cooldown
+	local topic wake_msg off_msg off_cmd
+	local status_check sync_status ip probe_mode probe_port probe_interval grace_period offline_threshold
+
+	config_get name "$sec" name "$sec"
+	config_get_bool enabled "$sec" enabled 1
+	config_get mac "$sec" mac ""
+	config_get iface "$sec" iface "br-lan"
+	config_get broadcast "$sec" broadcast ""
+	config_get wol_port "$sec" wol_port "9"
+	config_get repeat "$sec" repeat "3"
+	config_get_bool send_l2 "$sec" send_l2 1
+	config_get cooldown "$sec" cooldown "3"
+
+	config_get topic "$sec" topic ""
+	config_get wake_msg "$sec" wake_msg "on"
+	config_get off_msg "$sec" off_msg "off"
+	config_get off_cmd "$sec" off_cmd ""
+
+	config_get_bool status_check "$sec" status_check 1
+	config_get_bool sync_status "$sec" sync_status 1
+	config_get ip "$sec" ip ""
+	config_get probe_mode "$sec" probe_mode "auto"
+	config_get probe_port "$sec" probe_port "445"
+	config_get probe_interval "$sec" probe_interval "30"
+	config_get grace_period "$sec" grace_period "180"
+	config_get offline_threshold "$sec" offline_threshold "2"
+
+	printf '\n[device:%s]\n' "$sec" >> "$CONF_FILE"
+	write_opt "name" "$name"
+	write_opt "enabled" "$enabled"
+	write_opt "mac" "$mac"
+	write_opt "iface" "$iface"
+	write_opt "broadcast" "$broadcast"
+	write_opt "wol_port" "$wol_port"
+	write_opt "repeat" "$repeat"
+	write_opt "send_l2" "$send_l2"
+	write_opt "cooldown" "$cooldown"
+	write_opt "topic" "$topic"
+	write_opt "wake_msg" "$wake_msg"
+	write_opt "off_msg" "$off_msg"
+	write_opt "off_cmd" "$off_cmd"
+	write_opt "status_check" "$status_check"
+	write_opt "sync_status" "$sync_status"
+	write_opt "ip" "$ip"
+	write_opt "probe_mode" "$probe_mode"
+	write_opt "probe_port" "$probe_port"
+	write_opt "probe_interval" "$probe_interval"
+	write_opt "grace_period" "$grace_period"
+	write_opt "offline_threshold" "$offline_threshold"
+}
+
+start_service() {
+	local enabled protocol host port uid tls_insecure heartbeat_interval
+
+	config_load bemfa-wol
+	config_get_bool enabled main enabled 1
+	[ "$enabled" -eq 1 ] || {
+		rm -f "$RUN_DIR/status.json" "$RUN_DIR/ctrl.sock"
+		return 0
+	}
+
+	config_get protocol main protocol "mqtt_tls"
+	config_get host main host "bemfa.com"
+	config_get port main port ""
+	config_get uid main uid ""
+	config_get_bool tls_insecure main tls_insecure 0
+	config_get heartbeat_interval main heartbeat_interval "45"
+
+	mkdir -p "$RUN_DIR"
+	(
+		umask 077
+		: > "$CONF_FILE"
+		printf '[global]\n' >> "$CONF_FILE"
+		write_opt "enabled" "1"
+		write_opt "protocol" "$protocol"
+		write_opt "host" "$host"
+		write_opt "port" "$port"
+		write_opt "uid" "$uid"
+		write_opt "tls_insecure" "$tls_insecure"
+		write_opt "heartbeat_interval" "$heartbeat_interval"
+		write_opt "status_file" "$RUN_DIR/status.json"
+		write_opt "ctrl_sock" "$RUN_DIR/ctrl.sock"
+	)
+
+	config_foreach append_device device
+
+	procd_open_instance
+	procd_set_param command "$PROG" -c "$CONF_FILE"
+	procd_set_param file "$CONF_FILE"
+	procd_set_param respawn 3600 5 0
+	procd_set_param stdout 0
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger "bemfa-wol"
+}
+
+reload_service() {
+	stop
+	start
+}

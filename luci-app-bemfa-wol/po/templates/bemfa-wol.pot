@@ -1,0 +1,290 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Wake on LAN"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Log"
+msgstr ""
+
+msgid "Lightweight Wake-on-LAN service with Bemfa Cloud (XiaoAi / Mi Home voice control), dual-mode Magic Packet sending, and automatic host presence sync."
+msgstr ""
+
+msgid "Runtime Status"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Bemfa Cloud"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Connecting"
+msgstr ""
+
+msgid "Local WOL Only"
+msgstr ""
+
+msgid "Disconnected"
+msgstr ""
+
+msgid "Protocol"
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Connected Since"
+msgstr ""
+
+msgid "Last Message"
+msgstr ""
+
+msgid "Last Error"
+msgstr ""
+
+msgid "Restart Service"
+msgstr ""
+
+msgid "Service restarted."
+msgstr ""
+
+msgid "Restart failed: %s"
+msgstr ""
+
+msgid "Bemfa Cloud Settings"
+msgstr ""
+
+msgid "Configure Bemfa Cloud connection for XiaoAi / Mi Home voice wake-up. Leave Secret Key empty if you only need local manual Wake-on-LAN."
+msgstr ""
+
+msgid "Enable Service"
+msgstr ""
+
+msgid "MQTT over TLS (9503) is recommended for encrypted transport and full compatibility with Bemfa IoT / Mi Home."
+msgstr ""
+
+msgid "MQTT over TLS (9503, Recommended)"
+msgstr ""
+
+msgid "MQTT Plain (9501)"
+msgstr ""
+
+msgid "Bemfa TCP (8344)"
+msgstr ""
+
+msgid "Bemfa Secret Key (UID)"
+msgstr ""
+
+msgid "Private key from bemfa.com console. Used as MQTT Client ID or TCP UID."
+msgstr ""
+
+msgid "32-character Bemfa UID"
+msgstr ""
+
+msgid "Server Host"
+msgstr ""
+
+msgid "Server Port"
+msgstr ""
+
+msgid "Leave empty to use protocol default (9503 / 9501 / 8344)."
+msgstr ""
+
+msgid "Heartbeat Interval (seconds)"
+msgstr ""
+
+msgid "Skip TLS Certificate Verification"
+msgstr ""
+
+msgid "Only enable if router clock or CA certificates cannot verify the server."
+msgstr ""
+
+msgid "Target Devices"
+msgstr ""
+
+msgid "Manage computers to wake via XiaoAi voice control or manual button. Leave Bemfa Topic empty for manual-only devices."
+msgstr ""
+
+msgid "Basic & WOL"
+msgstr ""
+
+msgid "Bemfa & Commands"
+msgstr ""
+
+msgid "Presence & Sync"
+msgstr ""
+
+msgid "Edit Device"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "My PC"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "Waking"
+msgstr ""
+
+msgid "Offline"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "MAC Address"
+msgstr ""
+
+msgid "Interface"
+msgstr ""
+
+msgid "LAN interface used to send Magic Packets and ARP probes (default: br-lan)."
+msgstr ""
+
+msgid "Broadcast Address"
+msgstr ""
+
+msgid "Optional IPv4 broadcast address (e.g. 192.168.3.255). Leave empty to auto-detect from interface."
+msgstr ""
+
+msgid "WOL UDP Port"
+msgstr ""
+
+msgid "Packet Repeat Count"
+msgstr ""
+
+msgid "Also Send L2 Raw Ethernet WOL (0x0842)"
+msgstr ""
+
+msgid "Improves motherboard/NIC compatibility alongside UDP broadcast."
+msgstr ""
+
+msgid "Wake Cooldown (seconds)"
+msgstr ""
+
+msgid "Ignore duplicate wake triggers within this window."
+msgstr ""
+
+msgid "Bemfa Topic"
+msgstr ""
+
+msgid "Topic name in Bemfa console. End with 006 (switch) or 001 (outlet) for XiaoAi / Mi Home sync. Leave empty for manual WOL only."
+msgstr ""
+
+msgid "Wake Message Keyword"
+msgstr ""
+
+msgid "Off Message Keyword"
+msgstr ""
+
+msgid "Custom Off Command / Webhook"
+msgstr ""
+
+msgid "Optional local command executed when receiving the Off keyword (e.g. curl webhook or SSH shutdown). Leave empty to ignore Off."
+msgstr ""
+
+msgid "Enable Online Status Detection"
+msgstr ""
+
+msgid "Sync State to Bemfa / Mi Home (/up)"
+msgstr ""
+
+msgid "Publishes on/off to <topic>/up when host state changes so Mi Home reflects real PC power state without triggering wake loops."
+msgstr ""
+
+msgid "Target IP Address"
+msgstr ""
+
+msgid "Optional IPv4 address for online detection. Leave empty to auto-resolve from DHCP leases / ARP table by MAC."
+msgstr ""
+
+msgid "Probe Method"
+msgstr ""
+
+msgid "Auto tries ICMP Ping first and falls back to active L2 ARP Request (works even when Windows Firewall blocks ping)."
+msgstr ""
+
+msgid "Auto (ICMP + Active ARP)"
+msgstr ""
+
+msgid "ICMP Ping Only"
+msgstr ""
+
+msgid "Active ARP Only"
+msgstr ""
+
+msgid "TCP Port Probe"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "TCP Probe Port"
+msgstr ""
+
+msgid "Probe Interval (seconds)"
+msgstr ""
+
+msgid "Boot Grace Period (seconds)"
+msgstr ""
+
+msgid "Wait window after sending WOL before reporting offline to Mi Home, preventing the switch from bouncing back while the PC boots."
+msgstr ""
+
+msgid "Offline Failure Threshold"
+msgstr ""
+
+msgid "Number of consecutive failed probes required before marking a device offline."
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Wake"
+msgstr ""
+
+msgid "Probe"
+msgstr ""
+
+msgid "Sent Wake-on-LAN packet to %s (%s)."
+msgstr ""
+
+msgid "Wake failed for %s: %s"
+msgstr ""
+
+msgid "Probe result for %s: %s"
+msgstr ""
+
+msgid "Probe failed for %s: %s"
+msgstr ""
+
+msgid "Wake on LAN - Log"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "No log entries yet."
+msgstr ""

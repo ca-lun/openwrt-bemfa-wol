@@ -1,0 +1,28 @@
+{
+	"admin/services/bemfa-wol": {
+		"title": "Wake on LAN",
+		"order": 90,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-bemfa-wol" ]
+		}
+	},
+	"admin/services/bemfa-wol/overview": {
+		"title": "Settings",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "bemfa-wol/overview"
+		}
+	},
+	"admin/services/bemfa-wol/log": {
+		"title": "Log",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "bemfa-wol/log"
+		}
+	}
+}

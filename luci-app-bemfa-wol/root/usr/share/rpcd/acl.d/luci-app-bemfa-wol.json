@@ -1,0 +1,19 @@
+{
+	"luci-app-bemfa-wol": {
+		"description": "Grant access to Bemfa Cloud Wake-on-LAN",
+		"read": {
+			"ubus": {
+				"luci.bemfa-wol": [ "status", "log" ],
+				"luci-rpc": [ "getHostHints", "getNetworkDevices" ]
+			},
+			"uci": [ "bemfa-wol" ]
+		},
+		"write": {
+			"ubus": {
+				"luci.bemfa-wol": [ "wake", "probe", "restart" ],
+				"uci": [ "add", "set", "delete", "order" ]
+			},
+			"uci": [ "bemfa-wol" ]
+		}
+	}
+}

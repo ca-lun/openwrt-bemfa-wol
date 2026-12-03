@@ -1,0 +1,167 @@
+#!/usr/bin/ucode
+
+'use strict';
+
+import { access, readfile, popen } from 'fs';
+
+const BIN = '/usr/bin/bemfa-wol';
+const STATUS_FILE = '/var/run/bemfa-wol/status.json';
+const CTRL_SOCK = '/var/run/bemfa-wol/ctrl.sock';
+
+function shellquote(s) {
+	return "'" + replace(s, "'", "'\\''") + "'";
+}
+
+function run_argv(argv) {
+	let cmd = join(' ', map(argv, shellquote)) + ' 2>&1';
+	let fd = popen(cmd, 'r');
+	if (!fd)
+		return { code: 1, output: 'Failed to execute command' };
+	let out = fd.read('all') || '';
+	let code = fd.close();
+	return { code: code || 0, output: trim(out) };
+}
+
+function is_valid_section(s) {
+	return type(s) == 'string' && match(s, /^[A-Za-z0-9_]{1,64}$/) != null;
+}
+
+function is_valid_mac(s) {
+	return type(s) == 'string' && match(s, /^[0-9A-Fa-f]{2}([:\-][0-9A-Fa-f]{2}){5}$/) != null;
+}
+
+function is_valid_iface(s) {
+	return type(s) == 'string' && match(s, /^[A-Za-z0-9_.-]{1,32}$/) != null;
+}
+
+function is_valid_ipv4(s) {
+	return type(s) == 'string' && match(s, /^([0-9]{1,3}\.){3}[0-9]{1,3}$/) != null;
+}
+
+function is_running() {
+	let res = run_argv(['/bin/pidof', 'bemfa-wol']);
+	return res.code == 0 && length(res.output) > 0;
+}
+
+const methods = {
+	status: {
+		call: function() {
+			let running = is_running();
+			let data = null;
+			let raw = readfile(STATUS_FILE);
+			if (raw) {
+				try {
+					data = json(raw);
+				} catch (e) {
+					data = null;
+				}
+			}
+			return {
+				running: running,
+				status: data
+			};
+		}
+	},
+
+	wake: {
+		args: {
+			section: 'string',
+			mac: 'string',
+			iface: 'string',
+			broadcast: 'string',
+			port: 0,
+			repeat: 0,
+			send_l2: true
+		},
+		call: function(request) {
+			if (!access(BIN, 'x'))
+				return { ok: false, message: 'bemfa-wol binary not found' };
+
+			let args = request.args || {};
+
+			/* Prefer notifying the running daemon so boot grace period is tracked */
+			if (is_valid_section(args.section) && access(CTRL_SOCK, 'r')) {
+				let res = run_argv([BIN, '--ctrl-wake', args.section]);
+				if (res.code == 0)
+					return { ok: true, message: res.output || 'OK' };
+			}
+
+			/* Fallback to direct one-shot WOL send */
+			if (!is_valid_mac(args.mac))
+				return { ok: false, message: 'Invalid MAC address' };
+
+			let argv = [BIN, '--wake', '-m', args.mac];
+
+			if (args.iface && length(args.iface) > 0) {
+				if (!is_valid_iface(args.iface))
+					return { ok: false, message: 'Invalid interface name' };
+				push(argv, '-i', args.iface);
+			}
+
+			if (args.broadcast && length(args.broadcast) > 0) {
+				if (!is_valid_ipv4(args.broadcast))
+					return { ok: false, message: 'Invalid broadcast address' };
+				push(argv, '-b', args.broadcast);
+			}
+
+			let port = int(args.port);
+			if (port >= 1 && port <= 65535)
+				push(argv, '-p', sprintf('%d', port));
+
+			let repeat = int(args.repeat);
+			if (repeat >= 1 && repeat <= 10)
+				push(argv, '-r', sprintf('%d', repeat));
+
+			if (args.send_l2 === false)
+				push(argv, '--no-l2');
+
+			let res = run_argv(argv);
+			return {
+				ok: res.code == 0,
+				message: res.output || (res.code == 0 ? 'OK' : 'Failed')
+			};
+		}
+	},
+
+	probe: {
+		args: {
+			section: 'string'
+		},
+		call: function(request) {
+			let sec = request.args ? request.args.section : null;
+			if (!is_valid_section(sec))
+				return { ok: false, message: 'Invalid device section' };
+			if (!access(CTRL_SOCK, 'r'))
+				return { ok: false, message: 'Service is not running' };
+
+			let res = run_argv([BIN, '--ctrl-probe', sec]);
+			return {
+				ok: res.code == 0,
+				message: res.output || (res.code == 0 ? 'OK' : 'Probe failed')
+			};
+		}
+	},
+
+	restart: {
+		call: function() {
+			let res = run_argv(['/etc/init.d/bemfa-wol', 'restart']);
+			return {
+				ok: res.code == 0,
+				message: res.output || (res.code == 0 ? 'Restarted' : 'Restart failed')
+			};
+		}
+	},
+
+	log: {
+		call: function() {
+			let fd = popen('/sbin/logread -e bemfa-wol 2>/dev/null | /usr/bin/tail -n 200', 'r');
+			if (!fd)
+				return { log: '' };
+			let out = fd.read('all') || '';
+			fd.close();
+			return { log: out };
+		}
+	}
+};
+
+return { 'luci.bemfa-wol': methods };

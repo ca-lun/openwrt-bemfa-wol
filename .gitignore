@@ -1,0 +1,5 @@
+*.o
+bemfa-wol/src/bemfa-wol
+__pycache__/
+*.pyc
+.pytest_cache/
